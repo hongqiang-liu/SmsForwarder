@@ -18,6 +18,7 @@ import cn.ppps.forwarder.entity.setting.FeishuAppSetting
 import cn.ppps.forwarder.entity.setting.FeishuSetting
 import cn.ppps.forwarder.entity.setting.GotifySetting
 import cn.ppps.forwarder.entity.setting.PushplusSetting
+import cn.ppps.forwarder.entity.setting.QqBotSetting
 import cn.ppps.forwarder.entity.setting.ServerchanSetting
 import cn.ppps.forwarder.entity.setting.SmsSetting
 import cn.ppps.forwarder.entity.setting.SocketSetting
@@ -34,6 +35,7 @@ import cn.ppps.forwarder.utils.sender.FeishuAppUtils
 import cn.ppps.forwarder.utils.sender.FeishuUtils
 import cn.ppps.forwarder.utils.sender.GotifyUtils
 import cn.ppps.forwarder.utils.sender.PushplusUtils
+import cn.ppps.forwarder.utils.sender.QqBotUtils
 import cn.ppps.forwarder.utils.sender.ServerchanUtils
 import cn.ppps.forwarder.utils.sender.SmsUtils
 import cn.ppps.forwarder.utils.sender.SocketUtils
@@ -195,6 +197,11 @@ object SendUtils {
                 TYPE_SOCKET -> {
                     val settingVo = Gson().fromJson(sender.jsonSetting, SocketSetting::class.java)
                     SocketUtils.sendMsg(settingVo, msgInfo, rule, senderIndex, logId, msgId)
+                }
+
+                TYPE_QQ_BOT -> {
+                    val settingVo = Gson().fromJson(sender.jsonSetting, QqBotSetting::class.java)
+                    QqBotUtils.sendMsg(settingVo, msgInfo, rule, senderIndex, logId, msgId)
                 }
 
                 else -> {

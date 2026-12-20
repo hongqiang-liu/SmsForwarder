@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/qq_bot_import_tips"
+        android:textSize="@dimen/text_size_mini"
+        tools:ignore="SmallSp" />
+
+    <com.xuexiang.xui.widget.edittext.ClearEditText
+        android:id="@+id/et_import_config"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:gravity="start|top"
+        android:hint="@string/qq_bot_import_hint"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:minLines="4"
+        android:maxLines="8"
+        android:scrollbars="vertical"
+        tools:ignore="RtlHardcoded,SpeakableTextPresentCheck" />
+
+</LinearLayout>

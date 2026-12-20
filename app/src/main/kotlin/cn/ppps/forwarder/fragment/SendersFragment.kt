@@ -27,6 +27,7 @@ import cn.ppps.forwarder.fragment.senders.FeishuAppFragment
 import cn.ppps.forwarder.fragment.senders.FeishuFragment
 import cn.ppps.forwarder.fragment.senders.GotifyFragment
 import cn.ppps.forwarder.fragment.senders.PushplusFragment
+import cn.ppps.forwarder.fragment.senders.QqBotFragment
 import cn.ppps.forwarder.fragment.senders.ServerchanFragment
 import cn.ppps.forwarder.fragment.senders.SmsFragment
 import cn.ppps.forwarder.fragment.senders.SocketFragment
@@ -47,6 +48,7 @@ import cn.ppps.forwarder.utils.TYPE_FEISHU
 import cn.ppps.forwarder.utils.TYPE_FEISHU_APP
 import cn.ppps.forwarder.utils.TYPE_GOTIFY
 import cn.ppps.forwarder.utils.TYPE_PUSHPLUS
+import cn.ppps.forwarder.utils.TYPE_QQ_BOT
 import cn.ppps.forwarder.utils.TYPE_SERVERCHAN
 import cn.ppps.forwarder.utils.TYPE_SMS
 import cn.ppps.forwarder.utils.TYPE_SOCKET
@@ -199,6 +201,13 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
             "{\"\":\"\"}",
             CoreAnim.slide,
             R.drawable.icon_socket
+        ),
+        PageInfo(
+            getString(R.string.qq_bot),
+            "cn.ppps.forwarder.fragment.senders.QqBotFragment",
+            "{\"\":\"\"}",
+            CoreAnim.slide,
+            R.drawable.icon_qq_bot
         ),
     )
 
@@ -354,6 +363,7 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
             TYPE_FEISHU_APP -> FeishuAppFragment::class.java
             TYPE_URL_SCHEME -> UrlSchemeFragment::class.java
             TYPE_SOCKET -> SocketFragment::class.java
+            TYPE_QQ_BOT -> QqBotFragment::class.java
             else -> DingtalkGroupRobotFragment::class.java
         }
     }
