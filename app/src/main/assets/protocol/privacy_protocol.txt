@@ -1,8 +1,8 @@
 SmsForwarder 不会收集任何您的隐私数据！！！
 
-APP启动时发送版本信息发送到友盟统计；
+本应用未集成任何第三方统计/广告 SDK，不会在启动时上报设备信息；
 
-手动检查新版本时发送版本号用于检查新版本；
+仅在您开启自动检查版本或手动检查更新时，向当前仓库的 GitHub Releases 接口（https://api.github.com/repos/hongqiang-liu/SmsForwarder/releases）发起匿名请求以获取最新版本信息，不附带设备标识等个人信息；
 
 除此之外，没有任何数据！！！
 
@@ -70,12 +70,10 @@ b) 在使用SmsForwarder网络服务进行网上交易时，您不可避免的�
 
 7. 接入的第三方SDK说明
 
-a) 友盟统计SDK(com.umeng)
-   使用目的: 统计应用运营数据
-   使用范围: 应用运营数据统计
+本应用未接入任何第三方统计、广告类 SDK。
 
 8. 敏感信息收集说明
-   我们的产品集成友盟+SDK，友盟+SDK需要收集您的设备Mac地址、唯一设备识别码（IMEI/android ID/IDFA/OPENUDID/GUID、SIM 卡 IMSI 信息）以提供统计分析服务，并通过地理位置校准报表数据准确性，提供基础反作弊能力。
+   本应用不收集您的设备 Mac 地址、唯一设备识别码（IMEI/Android ID/IDFA/OPENUDID/GUID、SIM 卡 IMSI 信息）等敏感信息。
 
 
 

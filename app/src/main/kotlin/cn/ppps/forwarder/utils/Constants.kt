@@ -201,9 +201,9 @@ const val EVENT_LOAD_APP_LIST = "EVENT_LOAD_APP_LIST"
 const val EVENT_KEY_SIM_SLOT = "EVENT_KEY_SIM_SLOT"
 const val EVENT_KEY_PHONE_NUMBERS = "EVENT_KEY_PHONE_NUMBERS"
 
-//在线升级&预览计划URL
-const val KEY_UPDATE_URL = "https://xupdate.ppps.cn/update/checkVersion"
-const val KEY_PREVIEW_URL = "https://xupdate.ppps.cn/preview/checkVersion"
+//在线升级&预览计划URL（当前仓库 GitHub Releases；预览计划会同时包含预发布版本）
+const val KEY_UPDATE_URL = "https://api.github.com/repos/hongqiang-liu/SmsForwarder/releases"
+const val KEY_PREVIEW_URL = "https://api.github.com/repos/hongqiang-liu/SmsForwarder/releases"
 
 //HttpServer相关
 const val HTTP_SERVER_PORT = 5000

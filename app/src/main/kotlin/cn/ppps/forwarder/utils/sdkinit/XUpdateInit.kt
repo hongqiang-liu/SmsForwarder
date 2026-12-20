@@ -3,14 +3,13 @@ package cn.ppps.forwarder.utils.sdkinit
 import android.app.Application
 import android.content.Context
 import cn.ppps.forwarder.App
-import cn.ppps.forwarder.BuildConfig
 import cn.ppps.forwarder.utils.KEY_PREVIEW_URL
 import cn.ppps.forwarder.utils.KEY_UPDATE_URL
 import cn.ppps.forwarder.utils.update.CustomUpdateDownloader
 import cn.ppps.forwarder.utils.update.CustomUpdateFailureListener
+import cn.ppps.forwarder.utils.update.CustomUpdateParser
 import cn.ppps.forwarder.utils.update.XHttpUpdateHttpServiceImpl
 import com.xuexiang.xupdate.XUpdate
-import com.xuexiang.xupdate.utils.UpdateUtils
 import com.xuexiang.xutil.common.StringUtils
 
 /**
@@ -36,13 +35,8 @@ class XUpdateInit private constructor() {
                 .isGet(true)
                 //默认设置非自动模式，可根据具体使用配置
                 //.isAutoMode(false)
-                //设置默认公共请求参数
-                .param("versionCode", UpdateUtils.getVersionCode(application))
-                .param("appKey", application.packageName)
-                //设置预览计划请求参数
-                .param("versionName", UpdateUtils.getVersionName(application))
-                .param("buildTime", BuildConfig.BUILD_TIME)
-                .param("gitCommitId", BuildConfig.GIT_COMMIT_ID)
+                //解析当前仓库 GitHub Releases API 返回内容
+                .setIUpdateParser(CustomUpdateParser())
                 //这个必须设置！实现网络请求功能。
                 .setIUpdateHttpService(XHttpUpdateHttpServiceImpl())
                 .setIUpdateDownLoader(CustomUpdateDownloader())
@@ -72,8 +66,8 @@ class XUpdateInit private constructor() {
             if (StringUtils.isEmpty(url)) {
                 return
             }
-            XUpdate.newBuild(context).updateUrl(url).update()
             XUpdate.get().debug(App.isDebug).setOnUpdateFailureListener(CustomUpdateFailureListener(needErrorTip))
+            XUpdate.newBuild(context).updateUrl(url).update()
         }
     }
 

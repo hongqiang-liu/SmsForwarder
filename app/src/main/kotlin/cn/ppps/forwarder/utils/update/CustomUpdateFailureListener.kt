@@ -26,7 +26,7 @@ class CustomUpdateFailureListener @JvmOverloads constructor(
      */
     override fun onFailure(error: UpdateError) {
         if (mNeedErrorTip) {
-            if (error.detailMsg.contains("{\"code\":-1,\"msg\":null,\"data\":null}")) {
+            if (error.code == UpdateError.ERROR.CHECK_NO_NEW_VERSION) {
                 XToastUtils.success(getString(R.string.no_new_version))
             } else {
                 XToastUtils.error(error)
